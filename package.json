@@ -1,0 +1,25 @@
+{
+  "name": "roat-cf",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "dev": "cf dev",
+    "test": "node --test test/",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "check": "tsc --noEmit && node --test test/",
+    "deploy": "cf deploy",
+    "deploy:dry-run": "cf deploy --dry-run"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.0.0-rc.9",
+    "@cloudflare/workers-types": "4.20260702.1",
+    "@types/node": "22.20.7",
+    "cf": "1.0.0-rc.7",
+    "typescript": "5.9.3",
+    "vite": "8.4.1"
+  }
+}
