@@ -99,3 +99,13 @@ and translates the stock app's raw-TCP frames to HTTPS.)
 
 One upside vs the TCP node: Cloudflare terminates TLS, so a roat-cf relay is
 not plaintext on the wire (the TCP relay is plaintext by default today).
+
+## Rack → server rename (app v0.6.10): no relay change needed
+
+The app renamed its internal "racks" to Discord-style "servers" in code
+only — sealed wire kinds (`rack_invite` / `rack_update` / `rack_leave` /
+`rack_accepted`, descriptor key `rack_id`) are unchanged for compatibility
+with released clients. This Worker never parses inner sealed payloads:
+envelopes are opaque, and only mailbox tokens and the envelope shape are
+validated, so deposits from pre- and post-rename clients are identical in
+shape. No protocol change, no redeploy required for the rename.
