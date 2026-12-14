@@ -8,9 +8,9 @@
   },
   "scripts": {
     "dev": "cf dev",
-    "test": "node --test test/",
+    "test": "node --test \"test/**/*.test.ts\"",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit",
-    "check": "tsc --noEmit && node --test test/",
+    "check": "tsc --noEmit && node --test \"test/**/*.test.ts\"",
     "deploy": "cf deploy",
     "deploy:dry-run": "cf deploy --dry-run"
   },
